@@ -1,0 +1,61 @@
+{
+  "ORG": [
+    [
+      "\\b(university|college|institute|school|academy)\\b",
+      "EducationalInstitution"
+    ],
+    [
+      "\\b(inc|corp|corporation|company|co|ltd|llc|plc|group|bank|airlines?)\\b",
+      "Company"
+    ],
+    [
+      "\\b(fc|united|club|team|rovers|athletic)\\b",
+      "SportsTeam"
+    ],
+    [
+      "\\b(party|congress|parliament|senate|ministry|department|government|council)\\b",
+      "GovernmentalBody"
+    ],
+    [
+      "\\b(records|studios?|pictures|entertainment|press|media)\\b",
+      "MediaCompany"
+    ]
+  ],
+  "LOC": [
+    [
+      "\\b(river|lake|sea|ocean|mountain|mount|mt|island|islands|valley|bay|gulf|desert)\\b",
+      "GeographicFeature"
+    ],
+    [
+      "\\b(county|province|state|district|prefecture|region|territory)\\b",
+      "AdministrativeRegion"
+    ],
+    [
+      "\\b(city|town|village|borough)\\b",
+      "Settlement"
+    ]
+  ],
+  "MISC": [
+    [
+      "\\b(war|battle|siege|revolution|treaty|olympics|cup|championship|festival|festivals)\\b",
+      "Event"
+    ],
+    [
+      "\\b(language|english|french|german|spanish|russian|chinese|japanese)\\b",
+      "Language"
+    ],
+    [
+      "\\b(award|prize|medal|order)\\b",
+      "Award"
+    ],
+    [
+      "\\b(film|movie|novel|book|album|song|series|show|play|opera|symphony|painting|sculpture|poem|essay|thesis|paper|report)\\b",
+      "Work"
+    ],
+    [
+      "\\b(the\\s+)?(godfather|matrix|avatar|inception|titanic|harry\\s+potter|lord\\s+of\\s+the\\s+rings)\\b",
+      "Work"
+    ]
+  ],
+  "PER": []
+}

@@ -1,0 +1,192 @@
+{
+  "distinct_keys": 2311,
+  "total_words": 24283,
+  "verified": true,
+  "elapsed_s": 18.69,
+  "peak_python_rss_mb": 56.1,
+  "stages": [
+    {
+      "name": "snapshot",
+      "records": 8,
+      "note": "input split"
+    },
+    {
+      "name": "split+map",
+      "records": 24283,
+      "note": "cặp (word,1) = tổng số từ"
+    },
+    {
+      "name": "combine",
+      "records": 4914,
+      "note": "split -> map -> combine"
+    },
+    {
+      "name": "shuffle",
+      "records": 4914,
+      "note": "hash(word) % 2"
+    },
+    {
+      "name": "reduce",
+      "records": 2311,
+      "note": "số hash key"
+    },
+    {
+      "name": "collect",
+      "records": 2311,
+      "note": "/app/output/wordcount.csv"
+    }
+  ],
+  "shuffle_partitions": [
+    {
+      "partition": 0,
+      "pid": 1756,
+      "records": 2543,
+      "total": 12105,
+      "sample": [
+        "title",
+        "license",
+        "to"
+      ],
+      "peak_rss_mb": 55.9
+    },
+    {
+      "partition": 1,
+      "pid": 2022,
+      "records": 2371,
+      "total": 12178,
+      "sample": [
+        "spark",
+        "is",
+        "a"
+      ],
+      "peak_rss_mb": 56.1
+    }
+  ],
+  "reduce_partitions": [
+    {
+      "partition": 0,
+      "pid": 1756,
+      "records": 1165,
+      "total": 12105,
+      "sample": [
+        "title",
+        "license",
+        "to"
+      ],
+      "peak_rss_mb": 55.9
+    },
+    {
+      "partition": 1,
+      "pid": 2022,
+      "records": 1146,
+      "total": 12178,
+      "sample": [
+        "spark",
+        "is",
+        "a"
+      ],
+      "peak_rss_mb": 56.1
+    }
+  ],
+  "executors": [
+    {
+      "id": "1",
+      "host_port": "172.19.0.2:44839",
+      "tasks": 11,
+      "gc_time_ms": 45,
+      "shuffle_read": 23205,
+      "shuffle_write": 24333
+    },
+    {
+      "id": "0",
+      "host_port": "172.19.0.4:42449",
+      "tasks": 11,
+      "gc_time_ms": 36,
+      "shuffle_read": 24811,
+      "shuffle_write": 23683
+    }
+  ],
+  "top": [
+    [
+      "the",
+      1178
+    ],
+    [
+      "to",
+      661
+    ],
+    [
+      "a",
+      551
+    ],
+    [
+      "td",
+      524
+    ],
+    [
+      "spark",
+      486
+    ],
+    [
+      "of",
+      441
+    ],
+    [
+      "in",
+      379
+    ],
+    [
+      "and",
+      317
+    ],
+    [
+      "is",
+      289
+    ],
+    [
+      "on",
+      277
+    ],
+    [
+      "for",
+      267
+    ],
+    [
+      "code",
+      251
+    ],
+    [
+      "tr",
+      236
+    ],
+    [
+      "can",
+      198
+    ],
+    [
+      "you",
+      192
+    ],
+    [
+      "this",
+      189
+    ],
+    [
+      "be",
+      181
+    ],
+    [
+      "data",
+      162
+    ],
+    [
+      "that",
+      151
+    ],
+    [
+      "as",
+      144
+    ]
+  ],
+  "csv_path": "/app/output/wordcount.csv"
+}

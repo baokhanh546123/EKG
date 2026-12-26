@@ -1,0 +1,18 @@
+{
+  "sample_size": 200,
+  "output_dir": "data/output_smoke",
+  "snapshot_id": "ESKG_SMOKE",
+  "sampling_mode": "index",
+  "relation_backend": "dep",
+  "coref_backend": "rule",
+  "embedding_device": "cpu",
+  "driver_memory": "4g",
+  "nlp_worker_memory": "3g",
+  "nlp_docs_per_batch": 100,
+  "ner_conf_mode": true,
+  "ner_conf_quantile": 0.25,
+  "min_chars": 80,
+  "max_chars": 125000,
+  "unknown_predicate_policy": "flag",
+  "monitor_resources": true
+}

@@ -1,0 +1,193 @@
+{
+  "engine": "rust",
+  "distinct_keys": 2311,
+  "total_words": 24283,
+  "verified": true,
+  "elapsed_s": 14.29,
+  "peak_python_rss_mb": 36.8,
+  "stages": [
+    {
+      "name": "snapshot",
+      "records": 8,
+      "note": "input split"
+    },
+    {
+      "name": "split+map",
+      "records": 24283,
+      "note": "cặp (word,1) = tổng số từ"
+    },
+    {
+      "name": "combine",
+      "records": 4914,
+      "note": "tokenize+count trong Rust"
+    },
+    {
+      "name": "shuffle",
+      "records": 4914,
+      "note": "hash(word) % 2"
+    },
+    {
+      "name": "reduce",
+      "records": 2311,
+      "note": "số hash key"
+    },
+    {
+      "name": "collect",
+      "records": 2311,
+      "note": "/app/output/wordcount_rust.csv"
+    }
+  ],
+  "shuffle_partitions": [
+    {
+      "partition": 0,
+      "pid": 3342,
+      "records": 2427,
+      "total": 10329,
+      "sample": [
+        "browser",
+        "communicate",
+        "as"
+      ],
+      "peak_rss_mb": 36.5
+    },
+    {
+      "partition": 1,
+      "pid": 3354,
+      "records": 2487,
+      "total": 13954,
+      "sample": [
+        "return",
+        "review",
+        "available"
+      ],
+      "peak_rss_mb": 36.8
+    }
+  ],
+  "reduce_partitions": [
+    {
+      "partition": 0,
+      "pid": 3342,
+      "records": 1135,
+      "total": 10329,
+      "sample": [
+        "browser",
+        "communicate",
+        "as"
+      ],
+      "peak_rss_mb": 36.5
+    },
+    {
+      "partition": 1,
+      "pid": 3354,
+      "records": 1176,
+      "total": 13954,
+      "sample": [
+        "return",
+        "review",
+        "available"
+      ],
+      "peak_rss_mb": 36.8
+    }
+  ],
+  "executors": [
+    {
+      "id": "1",
+      "host_port": "172.20.0.3:39583",
+      "tasks": 11,
+      "gc_time_ms": 22,
+      "shuffle_read": 24360,
+      "shuffle_write": 22780
+    },
+    {
+      "id": "0",
+      "host_port": "172.20.0.4:37843",
+      "tasks": 11,
+      "gc_time_ms": 22,
+      "shuffle_read": 23612,
+      "shuffle_write": 25192
+    }
+  ],
+  "top": [
+    [
+      "the",
+      1178
+    ],
+    [
+      "to",
+      661
+    ],
+    [
+      "a",
+      551
+    ],
+    [
+      "td",
+      524
+    ],
+    [
+      "spark",
+      486
+    ],
+    [
+      "of",
+      441
+    ],
+    [
+      "in",
+      379
+    ],
+    [
+      "and",
+      317
+    ],
+    [
+      "is",
+      289
+    ],
+    [
+      "on",
+      277
+    ],
+    [
+      "for",
+      267
+    ],
+    [
+      "code",
+      251
+    ],
+    [
+      "tr",
+      236
+    ],
+    [
+      "can",
+      198
+    ],
+    [
+      "you",
+      192
+    ],
+    [
+      "this",
+      189
+    ],
+    [
+      "be",
+      181
+    ],
+    [
+      "data",
+      162
+    ],
+    [
+      "that",
+      151
+    ],
+    [
+      "as",
+      144
+    ]
+  ],
+  "csv_path": "/app/output/wordcount_rust.csv"
+}

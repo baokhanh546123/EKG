@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eskg-pipeline"
+version = "1.5.2"
+description = "Encyclopedia Small Knowledge Graph pipeline on PySpark and Spark NLP"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyspark==4.3.0",
+    "spark-nlp==7.0.2",
+    "transformers==4.56.2",
+    "huggingface-hub==0.36.2",
+    "sentence-transformers",
+    "datasets",
+    "pandas",
+    "numpy",
+    "pyarrow",
+    "scipy",
+    "networkx",
+    "psutil",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+coref = ["fastcoref==2.1.6"]
+viz = ["matplotlib"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+eskg = "eskg.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["spark: tests that start a local SparkSession (need Java 17+)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

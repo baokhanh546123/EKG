@@ -1,0 +1,55 @@
+{
+  "documents_after_id_dedup": 6000,
+  "excluded_empty_after_cleaning": {
+    "count": 0,
+    "percent": 0.0
+  },
+  "excluded_too_short": {
+    "count": 10,
+    "percent": 0.16666666666666666,
+    "min_chars": 80
+  },
+  "excluded_too_long": {
+    "count": 1,
+    "percent": 0.016666666666666666,
+    "max_chars": 125000
+  },
+  "kept": {
+    "count": 5989,
+    "percent": 99.81666666666666
+  },
+  "length_distribution_chars": {
+    "mean": 3020.914333333333,
+    "min": 12,
+    "p05": 205,
+    "p25": 546,
+    "median": 1356,
+    "p75": 3131,
+    "p95": 10490,
+    "max": 143803
+  },
+  "survey_range_chars": [
+    20000,
+    50000
+  ],
+  "in_survey_range": {
+    "count": 79,
+    "percent": 1.3166666666666667
+  },
+  "below_survey_range": {
+    "count": 5905,
+    "percent": 98.41666666666667
+  },
+  "above_survey_range": {
+    "count": 16,
+    "percent": 0.26666666666666666
+  },
+  "documents_with_urls": {
+    "count": 109,
+    "percent": 1.8166666666666667
+  },
+  "documents_with_citations": {
+    "count": 23,
+    "percent": 0.38333333333333336
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "started_at": "2026-12-19T05:30:28.104051+00:00",
+  "stages": {
+    "sampling": {
+      "status": "implemented",
+      "sampled": 6000,
+      "total_rows": 6407814,
+      "fraction_percent": 0.0936356766909901,
+      "seed": 42,
+      "mode": "index",
+      "input_quality": {
+        "records_read": 6000,
+        "missing_id": 0,
+        "duplicate_id": 0,
+        "empty_content": 0
+      },
+      "missing_ids_from_source": 0
+    },
+    "cleaning": {
+      "status": "implemented",
+      "excluded_empty_after_cleaning": {
+        "count": 0,
+        "percent": 0.0
+      },
+      "excluded_too_short": {
+        "count": 10,
+        "percent": 0.16666666666666666,
+        "min_chars": 80
+      },
+      "kept": {
+        "count": 5989,
+        "percent": 99.81666666666666
+      }
+    },
+    "change_detection": {
+      "status": "implemented",
+      "new": 5989,
+      "changed": 0,
+      "reprocess_pipeline_changed": 0,
+      "unchanged": 0,
+      "reactivated": 0,
+      "removed": 0
+    },
+    "nlp_execution": {
+      "status": "implemented",
+      "mode": "isolated_worker_process_per_batch",
+      "batches": 8,
+      "executed": 8,
+      "resumed": 0,
+      "node_worker": "/home/PC119087/nlp_worker.py"
+    },
+    "coreference": {
+      "status": "implemented",
+      "backend": "fastcoref",
+      "device": "cuda",
+      "reason": "CUDA available"
+    },
+    "ner_and_typing": {
+      "status": "implemented",
+      "ner_model": "onto_100",
+      "embeddings_model": "glove_100d",
+      "sentences": 128183,
+      "mentions": 287167,
+      "mentions_with_confidence": 287167,
+      "label_distribution": {
+        "WORK_OF_ART": 23298,
+        "PERSON": 85966,
+        "NORP": 28112,
+        "FAC": 9404,
+        "PRODUCT": 4788,
+        "LANGUAGE": 1947,
+        "ORG": 55068,
+        "GPE": 61047,
+        "LOC": 9633,
+        "EVENT": 6970,
+        "LAW": 934
+      },
+      "typing_methods": {
+        "ner_label_only": 258080,
+        "rule_based": 29087
+      },
+      "context_based_typing": "not_implemented"
+    },
+    "relation_extraction": {
+      "status": "implemented",
+      "backend": "rebel",
+      "backend_reason": "configured",
+      "method": "sentence_level_seq2seq",
+      "model": "Babelscape/rebel-large",
+      "total_sentences": 128183,
+      "candidate_sentences": 52240,
+      "filtered_out_percent": 59.25,
+      "predicted_triples": 82182,
+      "probability_semantics": "per_triple_geometric_mean_of_generated_token_probabilities_not_calibrated",
+      "linked_triples": 49424
+    },
+    "raw_kg": {
+      "status": "implemented",
+      "entities": 140344,
+      "triples": 49424,
+      "mentions_location": "/home/PC119087/store/raw_mentions",
+      "triples_note": "relations come only from the relation extraction model; co-occurrence is not used as a relation"
+    },
+    "refinement": {
+      "status": "implemented",
+      "mentions_kept": 217982,
+      "mentions_rejected": 69185,
+      "mentions_total": 287167,
+      "mentions_confidence_missing": 0,
+      "entities_before_resolution": 102656,
+      "entity_resolution": {
+        "entities_before_resolution": 102656,
+        "merges_rejected_by_cluster_size": 2580,
+        "coreference_merges": 13991,
+        "alias_containment_candidates": 1971,
+        "alias_containment_merges": 282,
+        "string_similarity_comparisons": 1053710,
+        "string_similarity_skipped_blocks": 6,
+        "string_similarity_merges": 1037,
+        "semantic_status": "implemented",
+        "semantic_candidate_pairs": 19192,
+        "semantic_merges": 19192,
+        "entities_after_resolution": 68154,
+        "entities_merged": 34502,
+        "merge_log_size": 34502
+      },
+      "entities_refined": 68154,
+      "raw_triples": 49424,
+      "raw_triples_kept_after_confidence": 35377,
+      "raw_triples_rejected_by_confidence": 14047,
+      "triples_unique_after_dedup": 29546,
+      "triple_rows_merged_as_duplicates": 5831,
+      "triples_with_multiple_evidence": 3029,
+      "triples_with_multiple_documents": 885,
+      "triples_refined": 22882,
+      "triples_quarantined": 6664,
+      "conflicts_detected": 34,
+      "quarantine_reasons": {
+        "domain_violation": 1908,
+        "self_loop": 2535,
+        "range_violation": 2446,
+        "domain_fine_violation": 1322
+      },
+      "conflict_resolution": "not_implemented_conflicts_are_flagged_and_preserved",
+      "graph": {
+        "nodes_before_filtering": 68154,
+        "isolated_nodes_removed": 48343,
+        "isolated_ratio_percent": 70.93,
+        "nodes": 19811,
+        "connected_nodes": 19811,
+        "avg_degree": 0.671479296886463,
+        "max_degree": 844,
+        "edges_before_validation": 22882,
+        "invalid_edges_removed": 0,
+        "edges": 22882
+      },
+      "cooccurrence_candidate_pairs": 164564,
+      "cooccurrence_note": "auxiliary_candidates_only_not_relations"
+    },
+    "evolution": {
+      "status": "implemented",
+      "document_events": 5989,
+      "entity_events": 68154,
+      "triple_events": 22882,
+      "conflict_events": 34,
+      "history_rows": 22882,
+      "active_triples": 22882
+    }
+  },
+  "snapshot_id": "ESKG_6000_GPU",
+  "capabilities": {
+    "sampling": "random_without_replacement_index_or_reservoir",
+    "cleaning": "spark_sql_regex_not_spark_nlp",
+    "references_and_citations": "extracted_to_separate_columns_when_markup_present_in_source_text",
+    "sentence_detector_and_tokenizer": "spark_nlp_SentenceDetector_Tokenizer",
+    "ner": "spark_nlp_NerDLModel_with_glove_embeddings",
+    "entity_typing": "rule_based_only_context_based_not_implemented",
+    "coreference": "auto_fastcoref_on_cuda_else_rule_antecedent_ranking_minhash_lsh_hac_on_cpu",
+    "relation_extraction": "optional_rebel_sentence_level_backend_requires_torch_transformers",
+    "confidence_filtering": "heuristic_thresholds_uncalibrated",
+    "entity_resolution": "exact_string_alias_semantic_coreference_with_guards",
+    "deduplication": "triple_merge_with_evidence_aggregation",
+    "schema_validation": "ontology_domain_range_with_quarantine",
+    "knowledge_fusion": "dedup_evidence_aggregation_conflict_detection_no_resolution",
+    "knowledge_evolution": "registry_raw_store_interval_history_changelog",
+    "evaluation": "omitted"
+  },
+  "ner_confidence": {
+    "source": "sample_quantile",
+    "thresholds": {
+      "WORK_OF_ART": 0.55,
+      "ORG": 0.55,
+      "GPE": 0.65,
+      "LOC": 0.55,
+      "NORP": 0.75,
+      "EVENT": 0.6,
+      "LAW": 0.6,
+      "PERSON": 0.7,
+      "FAC": 0.5,
+      "PRODUCT": 0.5,
+      "LANGUAGE": 0.75
+    },
+    "default": 0.6
+  },
+  "resources": {
+    "psutil_available": true,
+    "rss_start_mb": 2262.48,
+    "rss_end_mb": 5625.54,
+    "peak_rss_mb": 10831.74,
+    "jvm_gc_time_ms": 6380,
+    "jvm_gc_count": 211
+  },
+  "finished_at": "2026-12-19T07:50:48.595499+00:00"
+}

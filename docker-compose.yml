@@ -1,0 +1,181 @@
+x-spark-common: &spark-common
+  image: spark-cluster:4.3
+  env_file:
+    - .env
+  networks:
+    - spark-net
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 30s
+
+x-spark-worker-env: &spark-worker-env
+  SPARK_NO_DAEMONIZE: "1"
+  SPARK_WORKER_CORES: "1"
+  SPARK_WORKER_MEMORY: ${SPARK_WORKER_MEMORY:-1g}
+  SPARK_DAEMON_MEMORY: 256m
+  SPARK_WORKER_DIR: /opt/spark/work
+  SPARK_LOG_DIR: /opt/spark/logs
+  PYSPARK_PYTHON: /opt/venv/bin/python
+  SPARK_WORKER_OPTS: >-
+    -Dspark.worker.cleanup.enabled=true
+    -Dspark.worker.cleanup.interval=1800
+    -Dspark.worker.cleanup.appDataTtl=86400
+
+x-spark-worker: &spark-worker
+  <<: *spark-common
+  command: ["/opt/spark/sbin/start-worker.sh", "spark://spark-master:7077"]
+  environment: *spark-worker-env
+  mem_limit: ${WORKER_MEM_LIMIT:-1800m}
+  memswap_limit: ${WORKER_MEM_LIMIT:-1800m}
+  depends_on:
+    spark-master:
+      condition: service_healthy
+  healthcheck:
+    test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081"]
+    interval: 15s
+    timeout: 5s
+    retries: 5
+    start_period: 20s
+
+services:
+  spark-volume-init:
+    image: alpine:3.20
+    user: "0:0"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        mkdir -p
+        /vol/master-recovery /vol/master-logs
+        /vol/worker-1-data /vol/worker-1-logs
+        /vol/worker-2-data /vol/worker-2-logs /vol/kg-cache
+        &&
+        chown -R 185:0
+        /vol/master-recovery /vol/master-logs
+        /vol/worker-1-data /vol/worker-1-logs
+        /vol/worker-2-data /vol/worker-2-logs /vol/kg-cache
+        &&
+        chmod -R g+rwX
+        /vol/master-recovery /vol/master-logs
+        /vol/worker-1-data /vol/worker-1-logs
+        /vol/worker-2-data /vol/worker-2-logs /vol/kg-cache
+    volumes:
+      - spark-master-recovery:/vol/master-recovery
+      - spark-master-logs:/vol/master-logs
+      - spark-worker-1-data:/vol/worker-1-data
+      - spark-worker-1-logs:/vol/worker-1-logs
+      - spark-worker-2-data:/vol/worker-2-data
+      - spark-worker-2-logs:/vol/worker-2-logs
+      - kg-cache:/vol/kg-cache
+    restart: "no"
+    networks:
+      - spark-net
+
+  spark-master:
+    <<: *spark-common
+    build:
+      context: .
+      dockerfile: Dockerfile.spark
+    container_name: spark-master
+    hostname: spark-master
+    environment:
+      SPARK_NO_DAEMONIZE: "1"
+      SPARK_MASTER_HOST: spark-master
+      SPARK_MASTER_PORT: "7077"
+      SPARK_MASTER_WEBUI_PORT: "8080"
+      SPARK_DAEMON_MEMORY: 512m
+      PYSPARK_PYTHON: /opt/venv/bin/python
+      SPARK_MASTER_OPTS: >-
+        -Dspark.deploy.recoveryMode=FILESYSTEM
+        -Dspark.deploy.recoveryDirectory=/opt/spark/recovery
+      SPARK_LOG_DIR: /opt/spark/logs
+    command: ["/opt/spark/sbin/start-master.sh"]
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:7077:7077"
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    volumes:
+      - spark-master-recovery:/opt/spark/recovery
+      - spark-master-logs:/opt/spark/logs
+    depends_on:
+      spark-volume-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  spark-worker-1:
+    <<: *spark-worker
+    container_name: spark-worker-1
+    hostname: spark-worker-1
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - spark-worker-1-data:/opt/spark/work
+      - spark-worker-1-logs:/opt/spark/logs
+      - ./test/wordcount:/app:ro
+      - ./test:/opt/test:ro
+      - kg-cache:/opt/cache
+
+  spark-worker-2:
+    <<: *spark-worker
+    container_name: spark-worker-2
+    hostname: spark-worker-2
+    ports:
+      - "127.0.0.1:8082:8081"
+    volumes:
+      - spark-worker-2-data:/opt/spark/work
+      - spark-worker-2-logs:/opt/spark/logs
+      - ./test/wordcount:/app:ro
+      - ./test:/opt/test:ro
+      - kg-cache:/opt/cache
+
+  spark-client:
+    <<: *spark-common
+    container_name: spark-client
+    hostname: spark-client
+    restart: "no"
+    working_dir: /app
+    mem_limit: ${CLIENT_MEM_LIMIT:-1280m}
+    memswap_limit: ${CLIENT_MEM_LIMIT:-1280m}
+    environment:
+      PYSPARK_PYTHON: /opt/venv/bin/python
+      PYSPARK_DRIVER_PYTHON: /opt/venv/bin/python
+      PYTHONPATH: /app
+      SPARK_MASTER_URL: spark://spark-master:7077
+      SPARK_DRIVER_HOST: spark-client
+      PYSPARK_SUBMIT_ARGS: "--driver-memory 512m pyspark-shell"
+      SPARK_CORES_MAX: "2"
+      SPARK_EXECUTOR_MEMORY: ${SPARK_EXECUTOR_MEMORY:-768m}
+      KG_CACHE_DIR: /opt/cache
+      HF_HOME: /opt/cache/hf
+    ports:
+      - "127.0.0.1:4040:4040"
+    volumes:
+      - ./test/wordcount:/app
+      - ./test:/opt/test
+      - kg-cache:/opt/cache
+    command: ["sleep", "infinity"]
+    depends_on:
+      spark-master:
+        condition: service_healthy
+      spark-worker-1:
+        condition: service_healthy
+      spark-worker-2:
+        condition: service_healthy
+
+networks:
+  spark-net:
+    driver: bridge
+
+volumes:
+  spark-master-recovery:
+  spark-master-logs:
+  spark-worker-1-data:
+  spark-worker-1-logs:
+  spark-worker-2-data:
+  spark-worker-2-logs:
+  kg-cache:

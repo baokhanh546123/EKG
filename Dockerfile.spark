@@ -1,0 +1,101 @@
+# syntax=docker/dockerfile:1.7
+
+# Build a Spark image with a dedicated Python 3.11 virtual environment.
+# The Spark distribution supplies pyspark and py4j; do not install duplicate
+# versions from PyPI.
+ARG SPARK_BASE_IMAGE=apache/spark:4.3.0-scala2.13-java17-python3-ubuntu
+
+FROM ghcr.io/astral-sh/uv:0.8.22 AS uv
+FROM ${SPARK_BASE_IMAGE}
+
+USER root
+
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    UV_LINK_MODE=copy \
+    UV_CACHE_DIR=/tmp/uv-cache
+
+# Copy uv from the official uv image. This avoids requiring RUN --mount
+# for the uv binary itself.
+COPY --from=uv /uv /usr/local/bin/uv
+
+# Install Python 3.11 and create the shared virtual environment.
+RUN set -eux; \
+    uv python install 3.11; \
+    uv venv --python 3.11 /opt/venv; \
+    /opt/venv/bin/python --version; \
+    /opt/venv/bin/python -c \
+      "import sys; assert sys.version_info >= (3, 11), sys.version"
+
+# Install project dependencies, but keep the pyspark and py4j versions
+# shipped with this exact Spark distribution.
+COPY requirements.txt /tmp/requirements.txt
+RUN set -eux; \
+    awk ' \
+      /^[[:space:]]*#/ || /^[[:space:]]*$/ { next } \
+      { \
+        line = $0; \
+        sub(/^[[:space:]]*/, "", line); \
+        name = line; \
+        sub(/[<=>~!;[:space:]\\[].*$/, "", name); \
+        lower_name = tolower(name); \
+        if (lower_name == "pyspark" || lower_name == "py4j") next; \
+        print $0; \
+      } \
+    ' /tmp/requirements.txt > /tmp/requirements.extra.txt; \
+    if [ -s /tmp/requirements.extra.txt ]; then \
+      uv pip install \
+        --python /opt/venv/bin/python \
+        --no-cache \
+        -r /tmp/requirements.extra.txt; \
+    fi; \
+    rm -f /tmp/requirements.txt /tmp/requirements.extra.txt; \
+    rm -rf "${UV_CACHE_DIR}"
+
+# Make Spark's own Python package and bundled Py4J source archive visible
+# inside /opt/venv without installing another PySpark distribution.
+RUN set -eux; \
+    SITE="$("/opt/venv/bin/python" -c \
+      'import site; print(site.getsitepackages()[0])')"; \
+    PY4J_ZIP="$(find /opt/spark/python/lib \
+      -maxdepth 1 -type f -name 'py4j-*-src.zip' -print -quit)"; \
+    test -d /opt/spark/python/pyspark; \
+    test -n "${PY4J_ZIP}"; \
+    mkdir -p "${SITE}"; \
+    printf '%s\n%s\n' \
+      /opt/spark/python \
+      "${PY4J_ZIP}" \
+      > "${SITE}/spark.pth"; \
+    echo "Registered Spark Python paths:"; \
+    cat "${SITE}/spark.pth"
+
+# The entrypoint is part of the build context and must exist beside this file.
+COPY spark-entrypoint.sh /usr/local/bin/spark-entrypoint.sh
+RUN set -eux; \
+    chmod 0755 /usr/local/bin/spark-entrypoint.sh; \
+    mkdir -p /opt/spark/conf; \
+    chown -R 185:0 /opt/spark/conf; \
+    chmod -R g+rwX /opt/spark/conf
+
+ENV PATH="/opt/venv/bin:${PATH}" \
+    PYSPARK_PYTHON=/opt/venv/bin/python \
+    PYSPARK_DRIVER_PYTHON=/opt/venv/bin/python \
+    PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Fail the image build if Python, Spark's PySpark package, or Java is unusable.
+RUN set -eux; \
+    env -u PYTHONPATH /opt/venv/bin/python -c "\
+import sys, pyspark, py4j; \
+assert sys.version_info >= (3, 11), sys.version; \
+assert pyspark.__version__ == '4.3.0', pyspark.__version__; \
+assert pyspark.__file__.startswith('/opt/spark/python/'), pyspark.__file__; \
+print('Python:', sys.version); \
+print('PySpark:', pyspark.__version__, pyspark.__file__); \
+print('Py4J:', py4j.__version__, py4j.__file__)"; \
+    java -version
+
+# Match the non-root user used by the Apache Spark image and the Compose
+# volume initialization (UID 185).
+USER 185
+
+ENTRYPOINT ["/usr/local/bin/spark-entrypoint.sh"]

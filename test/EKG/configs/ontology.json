@@ -1,0 +1,301 @@
+{
+  "place of birth": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "place of death": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "country of citizenship": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "residence": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "educated at": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "employer": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "member of": {
+    "domain": [
+      "PER",
+      "ORG"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "member of political party": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "member of sports team": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "spouse": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "PER"
+    ]
+  },
+  "child": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "PER"
+    ]
+  },
+  "father": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "PER"
+    ]
+  },
+  "mother": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "PER"
+    ]
+  },
+  "sibling": {
+    "domain": [
+      "PER"
+    ],
+    "range": [
+      "PER"
+    ]
+  },
+  "headquarters location": {
+    "domain": [
+      "ORG"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "country": {
+    "domain": [
+      "PER",
+      "ORG",
+      "LOC",
+      "MISC"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "located in the administrative territorial entity": {
+    "domain": [
+      "LOC",
+      "ORG"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "capital": {
+    "domain": [
+      "LOC"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "capital of": {
+    "domain": [
+      "LOC"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "contains administrative territorial entity": {
+    "domain": [
+      "LOC"
+    ],
+    "range": [
+      "LOC"
+    ]
+  },
+  "parent organization": {
+    "domain": [
+      "ORG"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "subsidiary": {
+    "domain": [
+      "ORG"
+    ],
+    "range": [
+      "ORG"
+    ]
+  },
+  "founded by": {
+    "domain": [
+      "ORG"
+    ],
+    "range": [
+      "PER",
+      "ORG"
+    ]
+  },
+  "founder": {
+    "domain": [
+      "ORG"
+    ],
+    "range": [
+      "PER"
+    ]
+  },
+  "owned by": {
+    "domain": [
+      "ORG",
+      "MISC"
+    ],
+    "range": [
+      "PER",
+      "ORG"
+    ]
+  },
+  "participant of": {
+    "domain": [
+      "PER",
+      "ORG"
+    ],
+    "range": [
+      "MISC"
+    ]
+  },
+  "participant": {
+    "domain": [
+      "MISC"
+    ],
+    "range": [
+      "PER",
+      "ORG"
+    ]
+  },
+  "part of": {
+    "domain": [
+      "PER",
+      "ORG",
+      "LOC",
+      "MISC"
+    ],
+    "range": [
+      "PER",
+      "ORG",
+      "LOC",
+      "MISC"
+    ]
+  },
+  "author": {
+    "domain": [
+      "MISC"
+    ],
+    "range": [
+      "PER"
+    ],
+    "domain_fine": [
+      "Work"
+    ]
+  },
+  "director": {
+    "domain": [
+      "MISC"
+    ],
+    "range": [
+      "PER"
+    ],
+    "domain_fine": [
+      "Work"
+    ]
+  },
+  "performer": {
+    "domain": [
+      "MISC"
+    ],
+    "range": [
+      "PER",
+      "ORG"
+    ],
+    "domain_fine": [
+      "Work"
+    ]
+  },
+  "followed by": {
+    "domain": [
+      "MISC"
+    ],
+    "range": [
+      "MISC"
+    ]
+  },
+  "follows": {
+    "domain": [
+      "MISC"
+    ],
+    "range": [
+      "MISC"
+    ]
+  },
+  "league": {
+    "domain": [
+      "ORG"
+    ],
+    "range": [
+      "ORG",
+      "MISC"
+    ]
+  }
+}

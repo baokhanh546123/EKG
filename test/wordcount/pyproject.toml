@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wordcount"
+version = "0.1.5"
+description = "WordCount MapReduce demo on Apache Spark (pure PySpark)"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Trank" }
+]
+dependencies = [
+    "pyspark>=3.5.0",
+    "py4j",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+# Entry point: sau khi cài đặt có thể chạy `wordcount --reducers 2 ...`
+[project.scripts]
+wordcount = "jobs.job:main"
+
+[tool.setuptools]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "jobs*",
+    "data*",
+    "optimization*",
+    "models*",
+    "tasks*",
+]
+exclude = [
+    "logs*",
+    "output*",
+    "target*",
+    "data_scaled*",
+    ".venv*",
+    ".run*",
+]
